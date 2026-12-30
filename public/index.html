@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industry Inventory & Order Portal</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:960px;margin:30px auto;padding:0 16px;line-height:1.5;color:#222}
+section{border:1px solid #bbb;padding:14px;margin:18px 0}input,button{padding:9px;margin:6px 4px 6px 0}
+pre{background:#f3f3f3;padding:12px;overflow:auto;white-space:pre-wrap}.warning{border-left:4px solid #555;padding:10px;background:#f5f5f5}
+</style></head>
+<body>
+<h1>Industry Inventory & Order Portal</h1>
+<p>Demonstration portal for a fictional small-business supplier. All records are synthetic.</p>
+<p class="warning"><strong>Training environment:</strong> This application intentionally contains security weaknesses. Run locally only. Do not expose it to the internet or use real customer/business data.</p>
+<section>
+<h2>Product catalogue</h2>
+<label>Search by product name or SKU <input id="search" placeholder="e.g. drill"></label>
+<button id="searchBtn">Search products</button><pre id="products">Results appear here.</pre>
+</section>
+<section>
+<h2>Order lookup</h2>
+<label>Order record ID <input id="orderId" type="number" min="1" value="1"></label>
+<button id="orderBtn">View order</button><pre id="order">Order details appear here.</pre>
+</section>
+<section>
+<h2>Stock adjustment</h2>
+<label>Product ID <input id="productId" type="number" min="1" value="1"></label>
+<label>New quantity <input id="quantity" type="number" value="10"></label>
+<button id="stockBtn">Submit stock adjustment</button><pre id="stock">Adjustment result appears here.</pre>
+</section>
+<section>
+<h2>Management stock report</h2>
+<button id="reportBtn">Load management report</button><pre id="report">Report appears here.</pre>
+</section>
+<script>
+const show=(id,data)=>document.getElementById(id).textContent=JSON.stringify(data,null,2);
+document.getElementById('searchBtn').onclick=async()=>{const q=document.getElementById('search').value;const r=await fetch('/api/products?search='+encodeURIComponent(q));show('products',await r.json())};
+document.getElementById('orderBtn').onclick=async()=>{const id=document.getElementById('orderId').value;const r=await fetch('/api/orders/'+encodeURIComponent(id));show('order',await r.json())};
+document.getElementById('stockBtn').onclick=async()=>{const id=document.getElementById('productId').value;const quantity=Number(document.getElementById('quantity').value);const r=await fetch('/api/products/'+encodeURIComponent(id)+'/stock-adjustment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quantity})});show('stock',await r.json())};
+document.getElementById('reportBtn').onclick=async()=>{const r=await fetch('/api/management/stock-report');show('report',await r.json())};
+</script>
+</body></html>

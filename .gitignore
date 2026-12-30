@@ -1,0 +1,6 @@
+node_modules/
+industry-lab.db
+industry-lab.db-shm
+industry-lab.db-wal
+coverage/
+.env

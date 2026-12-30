@@ -1,0 +1,20 @@
+{
+  "name": "industry-inventory-order-security-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic small-business inventory and order management system for an authorized secure software design practical",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": { "testEnvironment": "node", "testMatch": ["**/tests/**/*.test.js"] }
+}
